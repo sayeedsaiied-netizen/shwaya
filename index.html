@@ -236,7 +236,7 @@ footer b{color:#f5ead8}
   <div class="wrap">
     <div>
       <div class="hd"><span class="zh">来</span><h2>سجّل أو اسأل</h2></div>
-      <p class="lead">املا البيانات، وهيطلعلك رسالة جاهزة تبعتها على واتساب أو تنسخها.</p>
+      <p class="lead">املا البيانات، وهيفتحلك شات الواتساب بتاعنا والرسالة جاهزة، دوس إرسال بس. أو كلمنا على طول: <a href="https://wa.me/201068117309" target="_blank" rel="noopener" style="color:inherit;font-weight:800"><bdi dir="ltr">01068117309</bdi></a></p>
     </div>
     <form id="regForm">
       <label>الاسم<input id="fName" required autocomplete="name"></label>
@@ -245,7 +245,7 @@ footer b{color:#f5ead8}
       <label>السنة الدراسية<select id="fYear"><option>الفرقة الأولى</option><option>الفرقة التانية</option><option>الفرقة التالتة</option><option>الفرقة الرابعة</option><option>غير ده</option></select></label>
       <label class="full">الباقة<select id="fPlan"><option>باكدج الامتحان</option><option>الدرس المجاني</option><option>سؤال بس</option></select></label>
       <label class="full">ملاحظات / الدرس اللي عايزه<textarea id="fMsg" rows="3"></textarea></label>
-      <button class="full" type="submit">جهّز رسالتي</button>
+      <button class="full" type="submit">ابعت على واتساب</button>
       <div id="done" hidden></div>
     </form>
   </div>
@@ -253,6 +253,13 @@ footer b{color:#f5ead8}
 <div class="lat"></div>
 <footer><div class="wrap"><span class="logo kufi" style="font-size:20px;color:#f5ead8"><span class="seal" style="width:36px;height:36px;font-size:24px">学</span>شوية · صيني شوية شوية</span><span>منصة لحفظ نصوص الصيني لطلاب الجامعة</span></div></footer>
 </div>
+
+<style>
+.wafab{position:fixed;inset-inline-end:16px;bottom:16px;z-index:6;display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:999px;background:#177a41;color:#fff;font-weight:800;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.wafab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{padding-bottom:84px!important}main{padding-bottom:96px!important}
+</style>
+<a class="wafab" href="https://wa.me/201068117309" target="_blank" rel="noopener">كلمنا على واتساب</a>
 
 <div id="lessonView" hidden>
 
@@ -571,7 +578,7 @@ const f=document.getElementById("regForm"),d=document.getElementById("done");
 f.addEventListener("submit",e=>{e.preventDefault();const v=id=>document.getElementById(id).value.trim();
   const msg=`أهلًا «شوية»، عايز أسجّل:\nالاسم: ${v("fName")}\nالموبايل: ${v("fPhone")}\nالكلية: ${v("fUni")}\nالسنة: ${v("fYear")}\nالباقة: ${v("fPlan")}`+(v("fMsg")?`\nملاحظات: ${v("fMsg")}`:"");
   d.hidden=false;d.innerHTML='<b>رسالتك جاهزة</b><pre></pre><div class="acts"><a class="wa" target="_blank" rel="noopener">ابعت على واتساب</a><button type="button" class="cp">انسخ الرسالة</button></div>';
-  d.querySelector("pre").textContent=msg;d.querySelector(".wa").href="https://wa.me/?text="+encodeURIComponent(msg);
+  d.querySelector("pre").textContent=msg;d.querySelector(".wa").href="https://wa.me/201068117309?text="+encodeURIComponent(msg);try{window.open(d.querySelector(".wa").href,"_blank","noopener")}catch(x){}
   d.querySelector(".cp").onclick=async e2=>{try{await navigator.clipboard.writeText(msg);e2.target.textContent="اتنسخت"}catch(x){e2.target.textContent="انسخها من فوق"}}});
 }
 </script>
